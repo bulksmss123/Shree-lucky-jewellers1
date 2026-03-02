@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shree Lucky Jewellers | Jodhpur</title>
+  <!-- Font Awesome 6 (free) for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background-color: #fefbf5;
+      color: #1e1e1e;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* luxury golden touches */
+    .gold-text {
+      color: #b78c4a;
+    }
+
+    .gold-border {
+      border-color: #b78c4a;
+    }
+
+    .gold-bg {
+      background-color: #b78c4a;
+      color: white;
+    }
+
+    .btn-gold {
+      background-color: #b78c4a;
+      border: none;
+      color: white;
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      font-weight: 500;
+      transition: 0.3s;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn-gold:hover {
+      background-color: #9e703a;
+      box-shadow: 0 5px 12px rgba(183, 140, 74, 0.3);
+    }
+
+    /* header / navigation */
+    .top-bar {
+      background-color: #1e1e1e;
+      color: #e0e0e0;
+      padding: 0.4rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      border-bottom: 2px solid #b78c4a;
+    }
+
+    .contact-info i {
+      color: #b78c4a;
+      margin-right: 5px;
+    }
+
+    .contact-info span {
+      margin-right: 1.8rem;
+    }
+
+    .email-info a, .phone-info a {
+      color: #e0e0e0;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .email-info a:hover, .phone-info a:hover {
+      color: #b78c4a;
+    }
+
+    .main-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 2rem;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      flex-wrap: wrap;
+    }
+
+    .logo-area h1 {
+      font-size: 2rem;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    .logo-area p {
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      color: #6a6a6a;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #2d2d2d;
+      font-weight: 500;
+      padding-bottom: 5px;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      border-bottom-color: #b78c4a;
+      color: #b78c4a;
+    }
+
+    /* main content */
+    .page-container {
+      max-width: 1300px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+      flex: 1;
+      width: 100%;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.2)), url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxjaXJjbGUgY3g9IjgiIGN5PSI4IiByPSI1IiBmaWxsPSIjYjc4YzRhIiBmaWxsLW9wYWNpdHk9IjAuMTUiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI3ApIi8+PC9zdmc+');
+      background-size: cover;
+      background-position: center;
+      border-radius: 24px;
+      padding: 3.5rem 3rem;
+      margin-bottom: 3rem;
+      color: white;
+      box-shadow: 0 15px 30px -10px rgba(0,0,0,0.2);
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      font-weight: 400;
+      max-width: 600px;
+      line-height: 1.2;
+    }
+
+    .hero .gold-text {
+      font-weight: 500;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin: 1.5rem 0 2rem;
+      opacity: 0.9;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 4rem 0;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+      border: 1px solid #f0e1cf;
+      transition: 0.2s;
+      text-align: center;
+    }
+
+    .card i {
+      font-size: 2.5rem;
+      color: #b78c4a;
+      margin-bottom: 1.2rem;
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 0.8rem;
+    }
+
+    .address-block {
+      background: #faf5ec;
+      border-radius: 24px;
+      padding: 2rem;
+      border-left: 6px solid #b78c4a;
+      margin: 2rem 0;
+    }
+
+    .flex-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .map-placeholder {
+      background: #ddd0c0;
+      height: 200px;
+      border-radius: 30px;
+      flex: 1 1 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4f3e2b;
+      font-weight: 500;
+      border: 2px dashed #b78c4a;
+    }
+
+    .details {
+      flex: 2 1 300px;
+    }
+
+    .page-title {
+      font-size: 2.5rem;
+      font-weight: 300;
+      border-bottom: 2px solid #b78c4a;
+      padding-bottom: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .policy-section, .terms-section, .contact-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 28px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.02);
+      margin-bottom: 2.5rem;
+    }
+
+    .policy-section h3, .terms-section h3, .contact-section h3 {
+      color: #b78c4a;
+      font-size: 1.8rem;
+      font-weight: 350;
+      margin-bottom: 1rem;
+    }
+
+    .policy-section p, .terms-section p {
+      margin-bottom: 1rem;
+    }
+
+    .contact-details-big i {
+      color: #b78c4a;
+      width: 35px;
+      text-align: center;
+      font-size: 1.4rem;
+    }
+
+    .contact-details-big div {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.2rem 0;
+      font-size: 1.2rem;
+    }
+
+    .copyright {
+      text-align: center;
+      padding: 1.5rem;
+      background-color: #1a1a1a;
+      color: #aaaaaa;
+      font-size: 0.9rem;
+      border-top: 2px solid #b78c4a;
+      margin-top: 3rem;
+    }
+
+    .copyright a {
+      color: #d7b26b;
+      text-decoration: none;
+    }
+
+    /* simple footer nav for policies */
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a {
+      color: #c1a067;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    hr {
+      border: 0.5px solid #3a3a3a;
+      margin: 0.5rem 0;
+    }
+
+    @media (max-width: 700px) {
+      .top-bar, .main-header { flex-direction: column; text-align: center; gap: 0.5rem; }
+      .nav-links { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+      .hero h2 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- top bar with exact phone/email -->
+  <div class="top-bar">
+    <div class="contact-info">
+      <span class="phone-info"><i class="fas fa-phone-alt"></i> <a href="tel:+919672009050">9672009050</a></span>
+      <span class="email-info"><i class="fas fa-envelope"></i> <a href="mailto:shreeluckyjewellers@gmail.com">shreeluckyjewellers@gmail.com</a></span>
+    </div>
+    <div><i class="fas fa-map-marker-alt gold-text"></i> Jodhpur 342027</div>
+  </div>
+
+  <!-- header with logo and navigation -->
+  <div class="main-header">
+    <div class="logo-area">
+      <h1>Shree Lucky <span class="gold-text">Jewellers</span></h1>
+      <p>EST. SINCE 1988 · JODHPUR</p>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="active" data-page="home">Home</a>
+      <a href="#" data-page="privacy">Privacy Policy</a>
+      <a href="#" data-page="terms">Terms & Conditions</a>
+      <a href="#" data-page="contact">Contact</a>
+    </div>
+  </div>
+
+  <!-- main dynamic container (pages loaded via JS) -->
+  <div class="page-container" id="page-content">
+    <!-- will be replaced by javascript -->
+  </div>
+
+  <!-- footer with copyright -->
+  <div class="copyright">
+    <div>© <span id="current-year"></span> Shree Lucky Jewellers. All rights reserved. Jodhpur, Rajasthan (342027)</div>
+    <div class="footer-links">
+      <a href="#" data-page="privacy">Privacy</a> <span style="color:#b78c4a;">|</span>
+      <a href="#" data-page="terms">Terms</a> <span style="color:#b78c4a;">|</span>
+      <a href="#" data-page="contact">Contact</a>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const currentYear = new Date().getFullYear();
+      document.getElementById('current-year').innerText = currentYear;
+
+      // Helper: get page content
+      const pageContainer = document.getElementById('page-content');
+
+      function homePage() {
+        return `
+          <div class="hero">
+            <h2>Eternal <span class="gold-text">elegance</span> crafted in Jodhpur.</h2>
+            <p>Explore timeless jewellery · trusted since 1988</p>
+            <a href="#" class="btn-gold" data-page="contact">Visit our store</a>
+          </div>
+
+          <div class="cards-grid">
+            <div class="card">
+              <i class="fas fa-gem"></i>
+              <h3>Purest gold & silver</h3>
+              <p>BIS hallmarked, transparent pricing.</p>
+            </div>
+            <div class="card">
+              <i class="fas fa-crown"></i>
+              <h3>Custom designs</h3>
+              <p>Traditional & contemporary styles.</p>
+            </div>
+            <div class="card">
+              <i class="fas fa-hand-holding-heart"></i>
+              <h3>Trust since 1988</h3>
+              <p>Cherished by Jodhpur families.</p>
+            </div>
+          </div>
+
+          <div class="address-block">
+            <div class="flex-row">
+              <div class="map-placeholder">
+                <i class="fas fa-store-alt" style="margin-right: 8px;"></i> SHOP NO. 12, GANDHI MARG
+              </div>
+              <div class="details">
+                <h3><i class="fas fa-map-pin gold-text"></i> Visit our flagship store</h3>
+                <p><strong>Address:</strong> 12, Gandhi Marg, near Clock Tower, Jodhpur, Rajasthan 342027</p>
+                <p><i class="fas fa-phone gold-text"></i> <a href="tel:+919672009050">9672009050</a> (also WhatsApp)</p>
+                <p><i class="fas fa-envelope gold-text"></i> <a href="mailto:shreeluckyjewellers@gmail.com">shreeluckyjewellers@gmail.com</a></p>
+                <p><i class="fas fa-clock gold-text"></i> Mon–Sat: 10:30 AM – 8:00 PM, Sun: closed</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function privacyPage() {
+        return `
+          <h2 class="page-title">Privacy Policy</h2>
+          <div class="policy-section">
+            <h3>Your privacy matters</h3>
+            <p>Shree Lucky Jewellers (Jodhpur, 342027) respects your personal data. This policy describes how we handle any information you share with us via phone, email, or in person.</p>
+            <p><i class="fas fa-check-circle gold-text"></i> <strong>Information we collect:</strong> name, contact details (phone, email), and purchase history. We do not store financial data like credit card numbers; payments are processed offline or through secure gateways.</p>
+            <p><i class="fas fa-check-circle gold-text"></i> <strong>Use of data:</strong> to process orders, inform about offers, and improve service. We do not sell or rent your data to third parties.</p>
+            <p><i class="fas fa-check-circle gold-text"></i> <strong>Email & phone:</strong> by contacting us at shreeluckyjewellers@gmail.com or 9672009050, you consent to being contacted via those channels regarding your inquiries.</p>
+            <p><i class="fas fa-check-circle gold-text"></i> <strong>Security:</strong> reasonable measures to protect your information, but no internet transmission is 100% secure.</p>
+            <p>For any privacy concerns, contact us directly. Updated: 2025.</p>
+          </div>
+        `;
+      }
+
+      function termsPage() {
+        return `
+          <h2 class="page-title">Terms and Conditions</h2>
+          <div class="terms-section">
+            <h3>Terms of use & sale</h3>
+            <p><strong>1. General:</strong> By purchasing or visiting our store (Shree Lucky Jewellers, Jodhpur 342027), you agree to these terms.</p>
+            <p><strong>2. Pricing & availability:</strong> Gold/silver prices are based on prevailing market rates. All items are subject to availability. We strive to display accurate information, but minor variations may occur.</p>
+            <p><strong>3. Payments:</strong> Accepted methods: cash, UPI, bank transfer. Full payment is required before delivery. Custom orders may require advance.</p>
+            <p><strong>4. Returns & exchange:</strong> Due to the precious nature of jewellery, returns are accepted within 7 days only if the item is in original condition with certificate. Exchange possible for other items of equal value. No cash refunds after 48 hours.</p>
+            <p><strong>5. Hallmark & quality:</strong> We guarantee BIS hallmark for gold. Silver items are .925 sterling unless stated. Any dispute regarding purity can be settled by third-party assaying at customer's cost.</p>
+            <p><strong>6. Governing law:</strong> All disputes subject to Jodhpur jurisdiction.</p>
+            <p>For questions, call 9672009050. These terms may be updated without notice.</p>
+          </div>
+        `;
+      }
+
+      function contactPage() {
+        return `
+          <h2 class="page-title">Contact & Location</h2>
+          <div class="contact-section">
+            <div class="flex-row" style="align-items: flex-start;">
+              <div style="flex: 1.3;">
+                <h3><i class="fas fa-store gold-text"></i> Shree Lucky Jewellers</h3>
+                <div class="contact-details-big">
+                  <div><i class="fas fa-user-tie"></i> Proprietor: Mr. Ramesh Kumar</div>
+                  <div><i class="fas fa-phone-alt gold-text"></i> <a href="tel:+919672009050">9672009050</a> (call or WhatsApp)</div>
+                  <div><i class="fas fa-envelope gold-text"></i> <a href="mailto:shreeluckyjewellers@gmail.com">shreeluckyjewellers@gmail.com</a></div>
+                  <div><i class="fas fa-map-marker-alt gold-text"></i> Shop 12, Gandhi Marg, near Clock Tower, Jodhpur, Rajasthan 342027</div>
+                  <div><i class="fas fa-clock gold-text"></i> Open: Mon–Sat 10:30–20:00, Sunday closed</div>
+                </div>
+                <p style="margin-top: 2rem;"><i class="fas fa-exclamation-circle gold-text"></i> For urgent queries, please mention your order details when emailing.</p>
+              </div>
+              <div class="map-placeholder" style="flex: 1; min-height: 220px; background: #dac9b4; display: flex; flex-direction: column; gap: 5px;">
+                <i class="fas fa-map-marked-alt fa-2x"></i> 
+                <span>📍 Gandhi Marg, Jodhpur 342027</span>
+                <span style="font-size:0.8rem;">( landmark: near Tower Circle )</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function loadPage(page) {
+        switch(page) {
+          case 'privacy': pageContainer.innerHTML = privacyPage(); break;
+          case 'terms': pageContainer.innerHTML = termsPage(); break;
+          case 'contact': pageContainer.innerHTML = contactPage(); break;
+          default: pageContainer.innerHTML = homePage(); break;
+        }
+        // re-set active class on nav links
+        document.querySelectorAll('.nav-links a, .footer-links a').forEach(link => {
+          link.classList.remove('active');
+        });
+        document.querySelectorAll(`[data-page="${page}"]`).forEach(link => link.classList.add('active'));
+      }
+
+      // attach click listeners to all internal nav links
+      function attachNavListeners() {
+        document.querySelectorAll('a[data-page]').forEach(link => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const page = link.getAttribute('data-page');
+            loadPage(page);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+      }
+
+      // initial load (home)
+      loadPage('home');
+      attachNavListeners();
+
+      // when links change (new footer injected?), re-attach — simple but works.
+      const observer = new MutationObserver(() => {
+        attachNavListeners();
+      });
+      observer.observe(pageContainer, { childList: true, subtree: false });
+    })();
+  </script>
+  <!-- ensure active links after dynamic load -->
+  <noscript>Please enable JavaScript for full navigation. But all details are shown: Phone 9672009050, Email shreeluckyjewellers@gmail.com, Jodhpur 342027</noscript>
+</body>
+</html>
